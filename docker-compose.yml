@@ -1,0 +1,14 @@
+services:
+  app:
+    build: .
+    ports:
+      - '23370:23370'
+    volumes:
+      - lantern-store:/store
+    healthcheck:
+      test: ['CMD', 'python', '-c', 'import urllib.request; urllib.request.urlopen("http://127.0.0.1:23370/healthz", timeout=2).read()']
+      interval: 3s
+      timeout: 2s
+      retries: 4
+volumes:
+  lantern-store:
