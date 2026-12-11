@@ -2,6 +2,16 @@
 
 LanternDesk 用片盒的试车报告安排实际显影，并把交给阅片台的单行灰度图存成可移交的回执。需要 Python 3.11，使用标准库。
 
+## GSB 1147 对照复跑
+
+`examples/coarse.json` 分别与 `near-strong.json`、`near-uncertain.json` 配对为两个独立工单：联合所有相容报告后，强证据组在精片截止格 3 有 3/4 保证（`certain=possible=3`）可上精片，弱证据组只有 2 人保证（`certain=2,possible=3`）精片被拒、但在缩片截止格 5 有 3 人保证仍可缩片。一键复跑证据对照、日常缩片默认策略、第 2 格开灯赶第 5 格阅片、第 4 格慢启动超窗拒签，以及停灯后跨进程交班：
+
+```bash
+bash scripts/gsb_walkthrough.sh
+```
+
+步骤、数值表与取舍说明见 [docs/GSB-WALKTHROUGH.md](docs/GSB-WALKTHROUGH.md)；对应回归测试在 `tests/test_gsb_chain.py`。
+
 ## 本机启动
 
 ```bash

@@ -47,5 +47,11 @@ def permit_for_resume(state):
     if state['box']['phase'] != 'dark':
         raise LabError("exposure is not paused")
     job = state['plan']
-    if state['box']['now'] + job['duration'] > job['due']:
-        raise LabError("not enough time to expose the strip again")
+    box = state['box']
+    remaining = job['duration'] - box['spent']
+    if remaining <= 0:
+        raise LabError("stored exposure has no resumable position")
+    # Only the unexposed dose still has to run; the pause itself walked the
+    # shared grid clock, so the projected finish is now + remaining ticks.
+    if box['now'] + remaining > job['due']:
+        raise LabError("remaining exposure cannot finish inside the receiving window")
